@@ -38,18 +38,18 @@ fun CustomCoordinateDialog(
     val currentContext = androidx.compose.ui.platform.LocalContext.current
     val currentConfiguration = androidx.compose.ui.platform.LocalConfiguration.current
 
-    androidx.compose.material3.AlertDialog(
+    com.vincenthzr.locationspoofer.ui.theme.miuixcompat.AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.imePadding(),
-        containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surface,
+        containerColor = com.vincenthzr.locationspoofer.ui.theme.miuixcompat.MaterialTheme.colorScheme.surface,
         title = {
             androidx.compose.runtime.CompositionLocalProvider(
                 androidx.compose.ui.platform.LocalContext provides currentContext,
                 androidx.compose.ui.platform.LocalConfiguration provides currentConfiguration
             ) {
-                androidx.compose.material3.Text(
+                top.yukonga.miuix.kmp.basic.Text(
                     androidx.compose.ui.res.stringResource(com.vincenthzr.locationspoofer.ui.R.string.custom_coordinate_title),
-                    color = androidx.compose.material3.MaterialTheme.colorScheme.onSurface,
+                    color = com.vincenthzr.locationspoofer.ui.theme.miuixcompat.MaterialTheme.colorScheme.onSurface,
                     fontSize = 18.sp,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold
                 )
@@ -61,31 +61,31 @@ fun CustomCoordinateDialog(
                 androidx.compose.ui.platform.LocalConfiguration provides currentConfiguration
             ) {
                 Column {
-                    androidx.compose.material3.Text(
+                    top.yukonga.miuix.kmp.basic.Text(
                         androidx.compose.ui.res.stringResource(com.vincenthzr.locationspoofer.ui.R.string.custom_coord_desc),
                         color = textSecondary,
                         fontSize = 14.sp
                     )
                     Spacer(Modifier.height(16.dp))
-                    androidx.compose.material3.OutlinedTextField(
+                    com.vincenthzr.locationspoofer.ui.theme.miuixcompat.OutlinedTextField(
                         value = lng,
                         onValueChange = { lng = it },
                         label = {
-                            androidx.compose.material3.Text(
+                            top.yukonga.miuix.kmp.basic.Text(
                                 androidx.compose.ui.res.stringResource(
                                     com.vincenthzr.locationspoofer.ui.R.string.longitude
                                 )
                             )
                         },
                         placeholder = {
-                            androidx.compose.material3.Text(
+                            top.yukonga.miuix.kmp.basic.Text(
                                 androidx.compose.ui.res.stringResource(
                                     com.vincenthzr.locationspoofer.ui.R.string.coordinate_hint
                                 ), color = textSecondary
                             )
                         },
                         leadingIcon = {
-                            androidx.compose.material3.Icon(
+                            top.yukonga.miuix.kmp.basic.Icon(
                                 androidx.compose.material.icons.Icons.Outlined.East,
                                 null,
                                 tint = textSecondary,
@@ -100,25 +100,25 @@ fun CustomCoordinateDialog(
                         colors = coordinateFieldColors()
                     )
                     Spacer(Modifier.height(8.dp))
-                    androidx.compose.material3.OutlinedTextField(
+                    com.vincenthzr.locationspoofer.ui.theme.miuixcompat.OutlinedTextField(
                         value = lat,
                         onValueChange = { lat = it },
                         label = {
-                            androidx.compose.material3.Text(
+                            top.yukonga.miuix.kmp.basic.Text(
                                 androidx.compose.ui.res.stringResource(
                                     com.vincenthzr.locationspoofer.ui.R.string.latitude
                                 )
                             )
                         },
                         placeholder = {
-                            androidx.compose.material3.Text(
+                            top.yukonga.miuix.kmp.basic.Text(
                                 androidx.compose.ui.res.stringResource(
                                     com.vincenthzr.locationspoofer.ui.R.string.coordinate_hint
                                 ), color = textSecondary
                             )
                         },
                         leadingIcon = {
-                            androidx.compose.material3.Icon(
+                            top.yukonga.miuix.kmp.basic.Icon(
                                 androidx.compose.material.icons.Icons.Outlined.North,
                                 null,
                                 tint = textSecondary,
@@ -140,8 +140,8 @@ fun CustomCoordinateDialog(
                 androidx.compose.ui.platform.LocalContext provides currentContext,
                 androidx.compose.ui.platform.LocalConfiguration provides currentConfiguration
             ) {
-                androidx.compose.material3.TextButton(onClick = { onConfirm(lat, lng) }) {
-                    androidx.compose.material3.Text(
+                com.vincenthzr.locationspoofer.ui.theme.miuixcompat.TextButton(onClick = { onConfirm(lat, lng) }) {
+                    top.yukonga.miuix.kmp.basic.Text(
                         androidx.compose.ui.res.stringResource(com.vincenthzr.locationspoofer.ui.R.string.confirm),
                         color = AccentBlue
                     )
@@ -153,8 +153,8 @@ fun CustomCoordinateDialog(
                 androidx.compose.ui.platform.LocalContext provides currentContext,
                 androidx.compose.ui.platform.LocalConfiguration provides currentConfiguration
             ) {
-                androidx.compose.material3.TextButton(onClick = onDismiss) {
-                    androidx.compose.material3.Text(
+                com.vincenthzr.locationspoofer.ui.theme.miuixcompat.TextButton(onClick = onDismiss) {
+                    top.yukonga.miuix.kmp.basic.Text(
                         androidx.compose.ui.res.stringResource(com.vincenthzr.locationspoofer.ui.R.string.cancel),
                         color = textSecondary
                     )

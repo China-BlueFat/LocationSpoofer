@@ -29,11 +29,13 @@ android {
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
+        freeCompilerArgs.addAll("-Xskip-metadata-version-check")
     }
 }
 
 dependencies {
     implementation(project(":core-data"))
+    implementation(project(":app-ui"))
 
     implementation(libs.koin.android)
 
@@ -44,6 +46,7 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
-    implementation(libs.androidx.material3)
+    implementation("androidx.compose.foundation:foundation")
     implementation(libs.androidx.material.icons.extended)
+    implementation(libs.miuix.ui)
 }

@@ -2,8 +2,8 @@ package com.vincenthzr.locationspoofer.ui.theme
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
+import top.yukonga.miuix.kmp.theme.darkColorScheme
+import top.yukonga.miuix.kmp.theme.lightColorScheme
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -40,34 +40,34 @@ val ErrorRedLight = Color(0xFFCF222E)
 val ErrorContainerLight = Color(0xFFFFEBE9)
 val ErrorContainerDark = Color(0xFF4C1817)
 
-// 全局配色方案
-val AppColorSchemeLight = lightColorScheme(
+// 全局配色方案（Miuix）
+val PortalLightColors = lightColorScheme(
     primary = AccentBlue,
     onPrimary = Color.White,
     primaryContainer = AccentBlueContainerLight,
     onPrimaryContainer = Color(0xFF0B4FB3),
-    inversePrimary = Color(0xFF79B8FF),
+    primaryVariant = AccentBlue,
+    onPrimaryVariant = Color(0xFF0B4FB3),
 
     secondary = AccentGreen,
     onSecondary = Color.White,
     secondaryContainer = Color(0xFFE6F6EC),
     onSecondaryContainer = Color(0xFF0E6221),
+    secondaryVariant = Color(0xFFE6F6EC),
+    onSecondaryVariant = Color(0xFF0E6221),
 
-    tertiary = AccentOrange,
-    onTertiary = Color.White,
     tertiaryContainer = Color(0xFFFFF4D4),
     onTertiaryContainer = Color(0xFF734C00),
 
     background = LightBg,
     onBackground = TextPrimaryLight,
-
-    surface = SurfaceCardLight,
+    surface = SurfaceLight,
     onSurface = TextPrimaryLight,
     surfaceVariant = SurfaceVariantLight,
-    onSurfaceVariant = TextSecondaryLight,
-    surfaceTint = AccentBlue,
-    inverseSurface = Color(0xFF24292F),
-    inverseOnSurface = Color(0xFFF6F8FA),
+    onSurfaceVariantSummary = TextSecondaryLight,
+    onSurfaceSecondary = TextSecondaryLight,
+    surfaceContainer = SurfaceCardLight,
+    onSurfaceContainer = TextPrimaryLight,
 
     error = ErrorRedLight,
     onError = Color.White,
@@ -75,37 +75,36 @@ val AppColorSchemeLight = lightColorScheme(
     onErrorContainer = Color(0xFF82071E),
 
     outline = DividerColorLight,
-    outlineVariant = Color(0xFFE1E4E8),
-    scrim = Color(0x99000000)
+    dividerLine = DividerColorLight
 )
 
-val AppColorSchemeDark = darkColorScheme(
+val PortalDarkColors = darkColorScheme(
     primary = AccentBlue,
     onPrimary = Color.White,
     primaryContainer = AccentBlueContainerDark,
     onPrimaryContainer = Color(0xFFC8E1FF),
-    inversePrimary = Color(0xFF0052CC),
+    primaryVariant = AccentBlue,
+    onPrimaryVariant = Color(0xFFC8E1FF),
 
     secondary = AccentGreen,
     onSecondary = Color.White,
     secondaryContainer = Color(0xFF163E21),
     onSecondaryContainer = Color(0xFF9AE6B4),
+    secondaryVariant = Color(0xFF163E21),
+    onSecondaryVariant = Color(0xFF9AE6B4),
 
-    tertiary = AccentOrange,
-    onTertiary = Color.White,
     tertiaryContainer = Color(0xFF4C3800),
     onTertiaryContainer = Color(0xFFFFDF9E),
 
     background = DarkBg,
     onBackground = TextPrimaryDark,
-
-    surface = SurfaceCardDark,
+    surface = SurfaceDark,
     onSurface = TextPrimaryDark,
     surfaceVariant = SurfaceVariantDark,
-    onSurfaceVariant = TextSecondaryDark,
-    surfaceTint = AccentBlue,
-    inverseSurface = Color(0xFFE6EDF3),
-    inverseOnSurface = Color(0xFF0D1117),
+    onSurfaceVariantSummary = TextSecondaryDark,
+    onSurfaceSecondary = TextSecondaryDark,
+    surfaceContainer = SurfaceCardDark,
+    onSurfaceContainer = TextPrimaryDark,
 
     error = ErrorRed,
     onError = Color.White,
@@ -113,8 +112,7 @@ val AppColorSchemeDark = darkColorScheme(
     onErrorContainer = Color(0xFFFFD1D0),
 
     outline = DividerColorDark,
-    outlineVariant = Color(0xFF21262D),
-    scrim = Color(0xCC000000)
+    dividerLine = DividerColorDark
 )
 
 object AppColors {

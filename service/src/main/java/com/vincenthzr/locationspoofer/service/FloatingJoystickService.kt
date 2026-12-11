@@ -27,7 +27,10 @@ import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Stop
-import androidx.compose.material3.*
+import com.vincenthzr.locationspoofer.ui.theme.miuixcompat.*
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -122,7 +125,7 @@ class FloatingJoystickService : Service(), LifecycleOwner, ViewModelStoreOwner, 
             setViewTreeViewModelStoreOwner(this@FloatingJoystickService)
             setViewTreeSavedStateRegistryOwner(this@FloatingJoystickService)
             setContent {
-                MaterialTheme {
+                MiuixTheme {
                     val state by motionController.state.collectAsState()
                     FloatingJoystickOverlay(
                         state = state,

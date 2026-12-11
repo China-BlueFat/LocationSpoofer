@@ -14,15 +14,6 @@ android {
     defaultConfig {
         minSdk = 26
 
-        // 库模块没有自己的 versionName，这里手动生成一个同名 BuildConfig 字段，
-        // 和 :app 共用 gradle.properties 里的同一个版本号来源，
-        // 供 UpdateScreen/InfoTab/MainScaffoldScreen 里的 BuildConfig.VERSION_NAME 读取当前版本号
-        buildConfigField(
-            "String",
-            "VERSION_NAME",
-            "\"${providers.gradleProperty("APP_VERSION_NAME").get()}\""
-        )
-
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -110,7 +101,6 @@ dependencies {
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
-    implementation(libs.androidx.material3)
     implementation(libs.androidx.material.icons.extended)
 
     implementation(libs.miuix.ui)

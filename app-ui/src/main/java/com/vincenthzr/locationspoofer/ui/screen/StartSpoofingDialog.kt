@@ -6,7 +6,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
-import androidx.compose.material3.*
+import com.vincenthzr.locationspoofer.ui.theme.miuixcompat.*
+import top.yukonga.miuix.kmp.basic.HorizontalDivider
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -208,7 +214,7 @@ fun StartSpoofingDialog(
                         onVariationChange = onAltitudeVariationChange
                     )
                     Spacer(Modifier.height(8.dp))
-                    androidx.compose.material3.OutlinedTextField(
+                    com.vincenthzr.locationspoofer.ui.theme.miuixcompat.OutlinedTextField(
                         value = uiState.satelliteCountInput,
                         onValueChange = onSatelliteCountChange,
                         label = { Text(stringResource(R.string.satellite_count), fontSize = 12.sp) },
@@ -217,7 +223,7 @@ fun StartSpoofingDialog(
                         keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
                             keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
                         ),
-                        colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+                        colors = com.vincenthzr.locationspoofer.ui.theme.miuixcompat.OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = AccentBlue,
                             focusedLabelColor = AccentBlue
                         )

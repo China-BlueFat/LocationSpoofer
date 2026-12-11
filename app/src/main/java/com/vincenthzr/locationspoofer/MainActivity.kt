@@ -13,8 +13,6 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Extension
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -26,8 +24,10 @@ import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.ui.screen.BlockingScreen
 import com.vincenthzr.locationspoofer.ui.screen.InitializingScreen
 import com.vincenthzr.locationspoofer.ui.screen.LanguageSelectionScreen
-import com.vincenthzr.locationspoofer.ui.theme.AppColorSchemeDark
-import com.vincenthzr.locationspoofer.ui.theme.AppColorSchemeLight
+import com.vincenthzr.locationspoofer.ui.theme.PortalDarkColors
+import com.vincenthzr.locationspoofer.ui.theme.PortalLightColors
+import com.vincenthzr.locationspoofer.ui.theme.miuixcompat.Surface
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import com.vincenthzr.locationspoofer.utils.LocaleUtils
 import com.vincenthzr.locationspoofer.viewmodel.MainViewModel
 import com.vincenthzr.locationspoofer.viewmodel.getSavedLanguage
@@ -52,6 +52,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // 地图跟随设备最高刷新率渲染，不再锁在 60Hz
+        MapFrameRate.unlock(this)
 
         // 仅在初始启动或语言变更后同步系统 Locale
         // AppCompatDelegate.setApplicationLocales 会自动处理持久化
@@ -73,7 +75,7 @@ class MainActivity : ComponentActivity() {
             ) {
                 val uiState by viewModel.uiState.collectAsState()
                 val isDark = isSystemInDarkTheme()
-                val colorScheme = if (isDark) AppColorSchemeDark else AppColorSchemeLight
+                val portalColors = if (isDark) PortalDarkColors else PortalLightColors
                 val baseDensity = LocalDensity.current
                 val appDensity = remember(baseDensity.density, baseDensity.fontScale) {
                     Density(baseDensity.density, baseDensity.fontScale.coerceAtMost(1.15f))
@@ -96,24 +98,16 @@ class MainActivity : ComponentActivity() {
                     LocalConfiguration provides configuration,
                     LocalDensity provides appDensity
                 ) {
-                    MaterialTheme(colorScheme = colorScheme) {
-                        top.yukonga.miuix.kmp.theme.MiuixTheme(
-                            colors = if (isDark) {
-                                top.yukonga.miuix.kmp.theme.darkColorScheme()
-                            } else {
-                                top.yukonga.miuix.kmp.theme.lightColorScheme()
-                            }
+                    MiuixTheme(colors = portalColors) {
+                        Surface(
+                            modifier = Modifier.fillMaxSize(),
+                            color = portalColors.background
                         ) {
-                            Surface(
-                                modifier = Modifier.fillMaxSize(),
-                                color = MaterialTheme.colorScheme.background
-                            ) {
-                                MainScreen(
-                                    viewModel = viewModel,
-                                    uiState = uiState,
-                                    isDark = isDark
-                                )
-                            }
+                            MainScreen(
+                                viewModel = viewModel,
+                                uiState = uiState,
+                                isDark = isDark
+                            )
                         }
                     }
                 }

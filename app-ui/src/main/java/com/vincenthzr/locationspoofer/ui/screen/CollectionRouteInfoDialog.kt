@@ -1,7 +1,13 @@
 package com.vincenthzr.locationspoofer.ui.screen
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import com.vincenthzr.locationspoofer.ui.theme.miuixcompat.*
+import top.yukonga.miuix.kmp.basic.HorizontalDivider
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.VerticalDivider
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier

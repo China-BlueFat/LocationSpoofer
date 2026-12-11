@@ -33,11 +33,11 @@ import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material.icons.rounded.Place
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Storage
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import com.vincenthzr.locationspoofer.ui.theme.miuixcompat.Card
+import com.vincenthzr.locationspoofer.ui.theme.miuixcompat.CardDefaults
+import top.yukonga.miuix.kmp.basic.Icon
+import com.vincenthzr.locationspoofer.ui.theme.miuixcompat.MaterialTheme
+import top.yukonga.miuix.kmp.basic.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
